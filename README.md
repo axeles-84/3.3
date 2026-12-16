@@ -10,7 +10,7 @@
 | `deployments.yaml` | Deployment'ы `frontend`, `backend`, `cache` (образ `wbitt/network-multitool:latest`) |
 | `services.yaml` | Service'ы `frontend-svc`, `backend-svc`, `cache-svc` |
 | `netpol.yaml` | 6 NetworkPolicy (default-deny + DNS + цепочка) |
-| [`1.PNG`](1.PNG) | Скриншот демонстрации |
+| `1.PNG` | Скриншот демонстрации |
 
 ## 🚀 Применение
 
@@ -40,8 +40,6 @@ kubectl exec -n app deploy/backend -- curl -s --connect-timeout 3 http://fronten
 # таймаут
 ```
 
-Посторонний под `tester` не достучится ни до одного сервиса.
-
 ## 📊 Матрица доступа
 
 | Источник → Назначение | frontend | backend | cache |
@@ -52,14 +50,4 @@ kubectl exec -n app deploy/backend -- curl -s --connect-timeout 3 http://fronten
 | **tester** | ❌ | ❌ | ❌ |
 | **DNS** | ✅ | ✅ | ✅ |
 
-## 📸 Скриншот
-
-👉 **[Открыть скриншот](1.PNG)**
-
-## 🧠 Выводы
-
-1. **default-deny + allow** — надёжный способ ограничить трафик.
-2. NetworkPolicy работают на уровне **подов** (селекторы `podSelector`).
-3. **DNS разрешается отдельно** — иначе имена сервисов не резолвятся.
-4. **Egress и Ingress — независимые направления**: нужны оба.
-5. NetworkPolicy работают только с CNI, поддерживающими policy enforcement (Calico, Cilium, Weave).
+![Скриншот](1.PNG)
